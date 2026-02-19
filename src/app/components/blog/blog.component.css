@@ -5,11 +5,17 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+header{
+    background-color: lightskyblue;
+    padding: 20px;
+    border-bottom: 2px solid black;
+}
+
 main{
     padding: 30px;
     display: flex;
     flex-direction: column;
-    gap: 30px
+    gap: 30px;
 }
 
 /*Formulario*/
@@ -23,17 +29,18 @@ main{
         border-bottom: 1px solid black;
         padding-bottom: 10px;
     }
-    div{
+}
+
+.contenedor-formulario{
         display: flex;
         gap: 30px;
         margin-top: 10px;
-    }
 }
 
 .formulario-left{
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 5px;
     width: 40%;
     input {
         padding: 8px;
@@ -44,7 +51,7 @@ main{
 .formulario-right{
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 5px;
     width: 60%;
     textarea{
         padding: 8px;
@@ -79,13 +86,14 @@ main{
 }
 
 .noticia{
+    background-color: lightgrey;
     display: flex;
     flex-direction: column;
     width: calc(33.333% - 20px);
     padding: 20px;
     border: 1px solid #ccc;
     border-radius: 12px;
-    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    box-shadow: 0px 4px 8px rgba(0,0,0,1);
     gap: 10px;
     img{
         width: 100%;
@@ -94,13 +102,14 @@ main{
         margin: 8px 0px;
     }
     p{
-        font-size: 16px;
+        font-size: 14px;
         margin: 10px 0px;
         line-height: 1.5;
+        text-align: justify;
     }
     span{
         font-size: 12px;
-        color: #ccc;
+        color: brown;
         margin-top: auto;
     }
 }
@@ -112,20 +121,21 @@ main{
 }
 
 @media (max-width: 800px) {
-    .formulario div{
+    .contenedor-formulario{
         flex-direction: column;
+        gap: 5px;
     }
 
     .formulario-left{
-    width: 100%;
+        width: 100%;
     }
 
     .formulario-right{
-    width: 100%;
+        width: 100%;
     }
 
     .noticia{
-    width: 100%;
+        width: 100%;
     }
 }
 
