@@ -3,83 +3,36 @@
     <section class="formulario">
         <h2>Crea tu propia noticia</h2>
 
-        <form class="contenedor-formulario">
+        <div class="contenedor-formulario">
             <div class="formulario-left">
                 <label>Título:</label>
-                <input type="text" placeholder="Escribe un título">
+                <input type="text" placeholder="Escribe un título" [(ngModel)]="noticia.titulo">
     
                 <label>Imagen:</label>
-                <input type="url" placeholder="Añade URL de la imagen">
+                <input type="url" placeholder="https://www.ejemplo.com/imagen.jpg" [(ngModel)]="noticia.imagen">
             </div>
             
             <div class="formulario-right">
                 <label>Cuerpo de la noticia:</label>
-                <textarea placeholder="Añade descripción noticia..."></textarea>
+                <textarea placeholder="Añade descripción noticia..." [(ngModel)]="noticia.cuerpo"></textarea>
     
-                <button type="submit">Enviar</button>
+                <button (click)="guardarNoticia()">Generar noticia</button>
             </div>
-            
-        </form>
+        </div>
     </section>
 
     <section class="noticias">
         <h2>Noticias Recientes</h2>
 
         <div class="contenedor-noticias">
-            <article class="noticia">
-                <h3>Título de la Noticia 1</h3>
-                <img src="https://placehold.co/600x400" alt="Imagen 1">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc bibendum commodo.</p>
-                <span>Fecha de publicación: 15/02/2026 </span>
-            </article>
-            <article class="noticia">
-                <h3>Título de la Noticia 2</h3>
-                <img src="https://placehold.co/600x400" alt="Imagen 2">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc bibendum commodo.</p>
-                <span>Fecha de publicación: 15/02/2026 </span>
-            </article>
-            <article class="noticia">
-                <h3>Título de la Noticia 3</h3>
-                <img src="https://placehold.co/600x400" alt="Imagen 3">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc bibendum commodo.</p>
-                <span>Fecha de publicación: 15/02/2026 </span>
-            </article>
-            <article class="noticia">
-                <h3>Título de la Noticia 3</h3>
-                <img src="https://placehold.co/600x400" alt="Imagen 3">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc bibendum commodo.</p>
-                <span>Fecha de publicación: 15/02/2026 </span>
-            </article>
-            <article class="noticia">
-                <h3>Título de la Noticia 3</h3>
-                <img src="https://placehold.co/600x400" alt="Imagen 3">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc bibendum commodo.</p>
-                <span>Fecha de publicación: 15/02/2026 </span>
-            </article>
-            <article class="noticia">
-                <h3>Título de la Noticia 3</h3>
-                <img src="https://placehold.co/600x400" alt="Imagen 3">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc bibendum commodo.</p>
-                <span>Fecha de publicación: 15/02/2026 </span>
-            </article>
-            <article class="noticia">
-                <h3>Título de la Noticia 3</h3>
-                <img src="https://placehold.co/600x400" alt="Imagen 3">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc bibendum commodo.</p>
-                <span>Fecha de publicación: 15/02/2026 </span>
-            </article>
-            <article class="noticia">
-                <h3>Título de la Noticia 3</h3>
-                <img src="https://placehold.co/600x400" alt="Imagen 3">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc bibendum commodo.</p>
-                <span>Fecha de publicación: 15/02/2026 </span>
-            </article>
-            <article class="noticia">
-                <h3>Título de la Noticia 3</h3>
-                <img src="https://placehold.co/600x400" alt="Imagen 3">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel sapien eget nunc bibendum commodo.</p>
-                <span>Fecha de publicación: 15/02/2026 </span>
-            </article>
+            @for(item of arrayNoticias; track item; let indice = $index){
+                <article class="noticia">
+                    <img [src]="item.imagen" alt="Imagen noticia {{indice + 1}}">
+                    <h3>{{item.titulo}}</h3>
+                    <p>{{item.cuerpo}}</p>
+                    <span>Fecha de publicación: {{item.fecha}}</span>
+                </article>
+            }
         </div>
     </section>
 
